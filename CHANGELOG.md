@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.6] - 2026-11-22
+
+- Widen the `@deepseek-ai/dsh-host-webserver` peer range to cover the 0.2.1 and 0.2.2 release lines, up to `0.2.2-rc.5`. DSH 0.2.2 treated the previous range as unmet and reported the plugin as incompatible, so the bundle never loaded.
+- Verified the only host surface the plugin uses, `webServer.register({kind, path, handler})`, is unchanged in `@deepseek-ai/dsh-host-webserver@0.2.2-rc.5`: same parameters, same disposer return. Type check, 127 tests, build and package verification all pass.
+
 ## [0.5.5] - 2026-10-10
 
 - Start pet voice in a fresh spoken conversation instead of implicitly attaching the main window selection.
