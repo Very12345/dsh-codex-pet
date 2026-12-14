@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.8] - 2026-12-14
+
+- Widen the DSH compatibility declaration to include `0.3.0-rc.2` and subsequent `0.3.x` releases, and rebuild the bundled client with version 0.5.8.
+
 ## [0.5.6] - 2026-11-22
 
 - Widen the `@deepseek-ai/dsh-host-webserver` peer range to cover the 0.2.1 and 0.2.2 release lines, up to `0.2.2-rc.5`. DSH 0.2.2 treated the previous range as unmet and reported the plugin as incompatible, so the bundle never loaded.
