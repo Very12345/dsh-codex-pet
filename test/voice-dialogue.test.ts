@@ -52,3 +52,10 @@ test('bounded model history resets browser affinity when pruning and does not lo
  assert.ok(x.requests.every(request=>request.messages.length<=25));assert.notEqual(x.requests[13].sessionId,x.requests[0].sessionId);assert.equal(JSON.parse(x.requests[13].messages.at(-1)!.content[0].text).task.reply,'');
  const long=fixture();t.after(()=>long.dialogue.dispose());for(let i=0;i<6;i++)await long.dialogue.respond({mode:'result',task:{...task,reply:'事实'+i+'x'.repeat(12000)}},new AbortController().signal);assert.ok(long.requests.every(request=>JSON.stringify(request.messages).length<50000));assert.ok(new Set(long.requests.map(request=>request.sessionId)).size>1);
 });
+
+test('0.3 pending model wins over the previous turn when next is absent', async t => {
+ const x=fixture(); t.after(()=>x.dialogue.dispose());
+ x.services.sessions={async projections(){return {values:{modelSelection:{pending:{provider:'test',model:'new'},lastUsed:{provider:'test',model:'old'}}}};}};
+ await x.dialogue.respond({mode:'utterance',text:'test',task},new AbortController().signal);
+ assert.equal(x.requests[0].model,'new');
+});

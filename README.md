@@ -1,8 +1,10 @@
 # DSH Floating Pet
 
+> Version 0.5.7 supports DSH 0.3.0-rc.1 and retains the previous 0.2 compatibility ranges.
+
 [简体中文](README.zh-CN.md)
 
-An independent fork of [MichengAI/dsh-codex-pet](https://github.com/MichengAI/dsh-codex-pet), based on upstream 0.1.12. Fork version **0.5.5** adds a native Windows floating companion outside the DSH window.
+An independent fork of [MichengAI/dsh-codex-pet](https://github.com/MichengAI/dsh-codex-pet), based on upstream 0.1.12. Fork version **0.5.7** adds a native Windows floating companion outside the DSH window.
 
 ## Features
 

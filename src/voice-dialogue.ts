@@ -36,7 +36,7 @@ export class VoiceDialogue {
   if(task.sessionId){
    if(typeof services.sessions?.projections!=='function')throw new Error('宿主未提供当前对话的模型信息');
    const snapshot=await services.sessions.projections({sessionId:task.sessionId},signal);if(!snapshot)throw new Error('原对话已关闭');
-   const model=snapshot.values.modelSelection as {next?:unknown;lastUsed?:unknown}|undefined;selected=model?.next??model?.lastUsed;
+   const model=snapshot.values.modelSelection as {pending?:unknown;next?:unknown;lastUsed?:unknown}|undefined;selected=model?.pending??model?.next??model?.lastUsed;
   }
   selected??=services.defaults?.currentSelection();const route=selected as Partial<VoiceModelRoute>|undefined;
   if(!route||typeof route.provider!=='string'||!route.provider||typeof route.model!=='string'||!route.model)throw new Error('请先在 DSH 中选择对话模型');
